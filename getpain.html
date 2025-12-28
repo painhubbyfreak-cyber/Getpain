@@ -1,0 +1,234 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>PAIN HUB</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(90deg, #facc15, #38bdf8, #22d3ee);
+            padding: 20px;
+            text-align: center;
+            color: black;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: #020617;
+            padding: 10px;
+        }
+
+        nav a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .scripts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #020617;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(56,189,248,0.2);
+        }
+
+        .card h3 {
+            color: #facc15;
+        }
+
+        .price {
+            font-size: 20px;
+            color: #22d3ee;
+            font-weight: bold;
+        }
+
+        button {
+            margin-top: 10px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: black;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #22d3ee;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background: #020617;
+            margin-top: 30px;
+            color: #94a3b8;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+        }
+
+        .modal-content {
+            background-color: #020617;
+            margin: 15% auto;
+            padding: 20px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(56,189,248,0.5);
+        }
+
+        .close {
+            color: #facc15;
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>PAIN HUB</h1>
+    <p>Бесплатные и платные версии скриптов</p>
+</header>
+
+<nav>
+    <a href="#scripts">Скрипты</a>
+    <a href="#contact">Контакты</a>
+</nav>
+
+<div class="container">
+
+<h2 id="scripts">🧩 Скрипты</h2>
+
+<div class="scripts">
+
+    <!-- Бесплатная версия -->
+    <div class="card">
+        <h3>PAIN HUB FREE</h3>
+        <p>Бесплатная версия</p>
+        <div class="price">FREE ⭐</div>
+        <button onclick="copyCode()">📋 Скопировать</button>
+    </div>
+
+    <!-- Платные версии -->
+    <div class="card">
+        <h3>PAIN HUB 6.0</h3>
+        <p>Базовая версия</p>
+        <div class="price">100 ⭐</div>
+        <button onclick="openModal('PAIN HUB 6.0', 100)">Купить</button>
+    </div>
+
+    <div class="card">
+        <h3>PAIN HUB 6.3</h3>
+        <p>Расширенная версия</p>
+        <div class="price">200 ⭐</div>
+        <button onclick="openModal('PAIN HUB 6.3', 200)">Купить</button>
+    </div>
+
+    <div class="card">
+        <h3>PAIN HUB 6.8</h3>
+        <p>Полная версия</p>
+        <div class="price">300 ⭐</div>
+        <button onclick="openModal('PAIN HUB 6.8', 300)">Купить</button>
+    </div>
+
+    <div class="card">
+        <h3>PAIN HUB 7.2</h3>
+        <p>Премиум версия</p>
+        <div class="price">500 ⭐</div>
+        <button onclick="openModal('PAIN HUB 7.2', 500)">Купить</button>
+    </div>
+
+</div>
+
+<h2 id="contact">📞 Контакты</h2>
+<p>Telegram: <b>@tnaom</b></p>
+
+</div>
+
+<footer>
+© 2025 PAIN HUB
+</footer>
+
+<!-- Модальное окно -->
+<div id="paymentModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <p id="modalText"></p>
+        <p>Оплата через Telegram: <b>@tnaom</b></p>
+    </div>
+</div>
+
+<script>
+    // Функция копирования бесплатного кода
+    function copyCode() {
+        const freeCode = `loadstring(game:HttpGet("https://pastefy.app/eRwhhpPP/raw"))()`;
+        const textarea = document.createElement("textarea");
+        textarea.value = freeCode;
+        document.body.appendChild(textarea);
+        textarea.select();
+        textarea.setSelectionRange(0, 99999); // Для мобильных
+        document.execCommand("copy");
+        document.body.removeChild(textarea);
+        alert("✅ Код скопирован!");
+    }
+
+    // Модальное окно для платных версий
+    function openModal(product, stars) {
+        document.getElementById("modalText").innerText =
+            "💰 Для оплаты '" + product + "' (" + stars + " ⭐)";
+        document.getElementById("paymentModal").style.display = "block";
+    }
+
+    function closeModal() {
+        document.getElementById("paymentModal").style.display = "none";
+    }
+
+    window.onclick = function(e) {
+        const modal = document.getElementById("paymentModal");
+        if (e.target === modal) modal.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
